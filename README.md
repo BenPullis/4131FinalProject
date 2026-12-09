@@ -20,7 +20,7 @@ Originally built as the final project for CSCI 4131 (Internet Programming) at th
 
 - **Backend:** Node.js, Express 5, express-session, bcrypt
 - **Frontend:** Pug templates, CSS, vanilla JavaScript
-- **Database:** MySQL 8 (hosted on Aiven) via mysql2
+- **Database:** MySQL-compatible TiDB Cloud Starter via mysql2
 - **Hosting:** Render
 
 ## Project Structure
@@ -40,7 +40,7 @@ design-backup/      Original pre-redesign templates and CSS
 
 ## Running Locally
 
-**Requirements:** Node.js 22.9 or newer, and a MySQL 8 database (local or hosted, e.g. Aiven's free tier).
+**Requirements:** Node.js 22.9 or newer, and a MySQL 8 database (local, or hosted, e.g. TiDB Cloud Starter's free tier).
 
 1. Install dependencies:
    ```sh
@@ -53,7 +53,7 @@ design-backup/      Original pre-redesign templates and CSS
    | Variable | Description |
    |---|---|
    | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL connection details |
-   | `DB_CA_PATH` | Path to the database's CA certificate, if it requires SSL (Aiven does). Leave blank for a local database. |
+   | `DB_CA_PATH` | Path to a CA certificate bundle, if the database requires SSL (TiDB Cloud does). For TiDB use the system bundle: `/etc/ssl/cert.pem` on macOS, `/etc/ssl/certs/ca-certificates.crt` on Linux. Leave blank for a local database. |
    | `SESSION_SECRET` | Long random string for signing session cookies (`openssl rand -hex 32`) |
 3. Create the tables:
    ```sh
@@ -68,6 +68,6 @@ design-backup/      Original pre-redesign templates and CSS
 
 1. Create a **Web Service** from this repo with build command `npm install`, start command `npm start`, and the **Free** instance type.
 2. Add the variables from `.env` under **Environment**, plus `NODE_VERSION=22`.
-3. If your database needs a CA certificate, upload it as a **Secret File** named `ca.pem` and set `DB_CA_PATH=/etc/secrets/ca.pem`.
+3. For TiDB Cloud, set `DB_CA_PATH=/etc/ssl/certs/ca-certificates.crt` (Render's Linux CA bundle). If a different database gives you its own CA certificate, upload it as a **Secret File** named `ca.pem` and set `DB_CA_PATH=/etc/secrets/ca.pem` instead.
 
 Sessions are stored in memory, so users are logged out whenever the service restarts or wakes from sleep.

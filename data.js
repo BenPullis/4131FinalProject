@@ -8,7 +8,7 @@ var connPool = mysql.createPool({
   user: process.env.DB_USER,
   database: process.env.DB_NAME,
   password: process.env.DB_PASSWORD,
-  // Aiven requires SSL; point DB_CA_PATH at the ca.pem from the Aiven console
+  // TiDB Cloud requires SSL; point DB_CA_PATH at the system CA bundle (see .env.example)
   ssl: process.env.DB_CA_PATH ? { ca: fs.readFileSync(process.env.DB_CA_PATH) } : undefined,
 });
 
